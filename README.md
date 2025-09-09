@@ -30,7 +30,7 @@ A responsive React web application to search, browse, and view food recipes usin
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/food-recipe-app.git
+   git clone https://github.com/ChetanVerma12/food-recipe-app.git
    cd food-recipe-app
    ```
 
