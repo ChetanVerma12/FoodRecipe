@@ -1,0 +1,472 @@
+.main{
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.nav{
+  background-color: #2d3748;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 17%;
+  flex-wrap: wrap;
+}
+
+.left{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 16%;
+}
+.search{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search input{
+  width: 25rem;
+  height: 26px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  padding: 10px;
+}
+.search input::placeholder{
+  padding-left:5px;
+}
+.right{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 43%;
+}
+
+.right div{
+  padding: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.right div:hover{
+  background-color: rgb(28, 28, 61);
+}
+
+.slider{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem;
+  margin-left: 2rem;
+  perspective: 800px;
+}
+
+
+.slider img{
+  border-radius: 5%;
+  border: 2px solid rgb(87, 87, 165);
+  transition: transform 0.3s ease;
+}
+
+.slider img:hover{
+  transform: translateZ(100px);
+  border: 2px solid yellow;
+}
+
+.slider2{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 800px;
+  width: 98%;
+  margin: 1rem;
+}
+
+.slider2 img{
+  border-radius: 5%;
+  border: 2px solid rgb(87, 87, 165);
+  transition: transform 0.3s ease;
+}
+
+.slider2 img:hover{
+  transform: translateZ(150px);
+  border: 2px solid yellow;
+}
+
+.btn{
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: yellow;
+  border-radius: 5%;
+  margin: 2rem;
+  border: 2px solid blue;
+}
+
+.img{
+  perspective: 800px;
+}
+
+.img img{
+  border-radius: 5%;
+  border: 2px solid rgb(87, 87, 165);
+  transition: transform 0.3s ease;
+}
+
+.img img:hover{
+  transform: translateZ(100px);
+  border: 2px solid yellow;
+}
+
+.link{
+  text-decoration: none;
+  color: white;
+}
+
+.slick-prev:before {
+  color: #ff6f61;   /* arrow color */
+  font-size: 30px;  /* arrow size */
+}
+
+/* Right arrow */
+.slick-next:before {
+  color: #ff6f61;   /* arrow color */
+  font-size: 30px;
+}
+
+.footer {
+  background-color: #2d3748;
+  color: white;
+  padding: 2rem 1rem 1rem 1rem;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 5px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  gap: 1rem;
+}
+
+.footer-logo h2 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: yellow;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.footer-social a {
+  color: white;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: yellow;
+}
+
+.footer-bottom {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.heding{
+  text-align: center;
+  font-weight: 600;
+  font-size: 2vw;
+}
+
+
+/* media Query for responsiveness */
+
+@media (max-width: 1024px) {
+   .nav {
+    flex-direction: column;
+    height: auto;
+    padding: 0.5rem 0;
+  }
+  .left{
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  .right {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.3rem;
+  }
+  .right div {
+    font-size: 1.7rem;
+  }
+  .search input {
+    width: 70vw;
+    font-size: 0.9rem;
+    padding: 7px;
+  }
+  .btn {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    margin: 0.5rem;
+  }
+  .food-details {
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 0.5rem;
+  }
+  .food-details-card {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .food-details-card .img {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+  .food-details-card .img img {
+    width: 90vw !important;
+    max-width: 100% !important;
+  }
+  .food-details-card .content {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+  .food-details-card .btn {
+    width: 90vw !important;
+    font-size: 1rem !important;
+    margin: 0.5rem 0.2rem !important;
+    padding: 0.7rem !important;
+  }
+  .food-details-card div[style*="font-size:'1.5rem'"] {
+    font-size: 1.1rem !important;
+  }
+  .food-details h1 {
+    font-size: 1.3rem !important;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  .footer-logo h2 {
+    font-size: 1.2rem;
+  }
+  .footer-links {
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .footer-social a {
+    font-size: 1rem;
+  }
+  .footer-bottom {
+    font-size: 0.8rem;
+  }
+  .heding{
+  text-align: center;
+  font-weight: 600;
+  font-size: 3vw;
+}
+}
+
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    height: auto;
+    padding: 0.5rem 0;
+  }
+  .left{
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  .right {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.3rem;
+  }
+  .right div {
+    font-size: 1rem;
+  }
+  .search input {
+    width: 70vw;
+    font-size: 0.9rem;
+    padding: 7px;
+  }
+  .btn {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    margin: 0.5rem;
+  }
+  .food-details {
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 0.5rem;
+  }
+  .food-details-card {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .food-details-card .img {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+  .food-details-card .img img {
+    width: 90vw !important;
+    max-width: 100% !important;
+  }
+  .food-details-card .content {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+  .food-details-card .btn {
+    width: 90vw !important;
+    font-size: 1rem !important;
+    margin: 0.5rem 0.2rem !important;
+    padding: 0.7rem !important;
+  }
+  .food-details-card div[style*="font-size:'1.5rem'"] {
+    font-size: 1.1rem !important;
+  }
+  .food-details h1 {
+    font-size: 1.3rem !important;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: center;
+  }
+  .footer-logo h2 {
+    font-size: 1.2rem;
+  }
+  .footer-links {
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .footer-social a {
+    font-size: 1rem;
+  }
+  .footer-bottom {
+    font-size: 0.8rem;
+  }
+  .heding{
+  text-align: center;
+  font-weight: 600;
+  font-size: 3.7vw;
+}
+}
+
+@media (max-width: 480px) {
+  .nav {
+    flex-direction: column;
+    height: auto;
+    padding: 0.5rem 0;
+  }
+  .left{
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  .right {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.3rem;
+  }
+  .right div {
+    font-size: 0.8rem;
+  }
+  .search input {
+    width: 70vw;
+    font-size: 0.9rem;
+    padding: 7px;
+  }
+  .btn {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    margin: 0.5rem;
+  }
+  .food-details {
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 0.5rem;
+  }
+  .food-details-card {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .food-details-card .img {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+  .food-details-card .img img {
+    width: 90vw !important;
+    max-width: 100% !important;
+  }
+  .food-details-card .content {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+  .food-details-card .btn {
+    width: 90vw !important;
+    font-size: 1rem !important;
+    margin: 0.5rem 0.2rem !important;
+    padding: 0.7rem !important;
+  }
+  .food-details-card div[style*="font-size:'1.5rem'"] {
+    font-size: 1.1rem !important;
+  }
+  .food-details h1 {
+    font-size: 1.3rem !important;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: center;
+  }
+  .footer-logo h2 {
+    font-size: 1.2rem;
+  }
+  .footer-links {
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .footer-social a {
+    font-size: 1rem;
+  }
+  .footer-bottom {
+    font-size: 0.8rem;
+  }
+  .heding{
+  text-align: center;
+  font-weight: 600;
+  font-size: 5vw;
+}
+}
