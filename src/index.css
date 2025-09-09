@@ -16,3 +16,11 @@ code {
     monospace;
 }
 
+.rtl-carousel .carousel-inner {
+  direction: rtl;
+}
+.rtl-carousel .carousel-item {
+  direction: ltr;
+}
+
+

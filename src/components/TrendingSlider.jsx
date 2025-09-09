@@ -1,89 +1,84 @@
-import { useEffect, useState } from 'react'
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 function TrendingSlider() {
-     const [data, setData] = useState([])
+  const [data, setData] = useState([]);
 
   useEffect(() => {
-
     const fetchData = async () => {
-      const api = await fetch("https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian")
+      const api = await fetch(
+        "https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian"
+      );
       const data = await api.json();
-
-      // console.log(data.meals);
-      setData(data.meals)
-    }
-
+      setData(data.meals);
+    };
     fetchData();
-  }, [])
-
-
-  var settings = {
-    // dots: true,
-    infinite: true,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    autoplay: true,
-    speed: 2000,
-    autoplaySpeed: 500,
-    cssEase: "linear",
-     responsive: [
-      {
-        breakpoint: 1024, // tablet
-        settings: {
-          slidesToShow: 5,
-          slidesToScroll: 5,
-        },
-      },
-      {
-        breakpoint: 768, // tablet
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-        },
-      },
-      {
-        breakpoint: 480, // mobile
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
+  }, []);
 
   return (
      <>
-     <h1 className='heding'>Trending Food Recipe</h1>
-      <div style={{
-        height:'26vh',
-        width:'99%',
-        margin:'auto',
-        overflowX:'hidden'
-        // backgroundColor:'yellow'
-      }} >
-        <Slider {...settings}
-      style={{
-       marginTop:'1rem'
-      }} 
-        >
-          {data.map((d) => {
-            return (
-              <Link to={`/${d.idMeal}`} key={d.idMeal}>
-              <div className='slider2'>
-                <img src={d.strMealThumb} alt="" style={{ width:'10rem', height:'7rem' }} />
-              </div>
-              </Link>
-            )
-          })}
-
-        </Slider>
+     <h1 className="heding">Trending Food Recipe</h1>
+    <div className="slider-wrapper">
+      <div className="slider-track">
+        {data.concat(data).map((slide, i) => (
+         <Link to={`/${slide.idMeal}`}>
+          <img
+            key={i}
+            src={slide.strMealThumb}
+            alt={slide.strMeal}
+            className="slide-img"
+          />
+         </Link>
+        ))}
       </div>
-    </>
-  )
+
+      <style>{`
+        .slider-wrapper {
+          overflow: hidden;
+          width: 100%;
+          margin-top:40px;
+          padding: 1rem 0;
+        }
+
+        .slider-track {
+          display: flex;
+          width: max-content;
+          animation: scroll 25s linear infinite;
+        }
+
+        .slide-img {
+          flex: 0 0 auto;
+          width: 200px;
+          height: 150px;
+          margin: 0 10px;
+          border-radius: 10px;
+          object-fit: cover;
+        }
+
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 1024px) {
+          .slide-img { width: 180px; height: 140px; }
+        }
+
+        @media (max-width: 768px) {
+          .slide-img { width: 150px; height: 120px; }
+        }
+
+        @media (max-width: 480px) {
+          .slide-img { width: 120px; height: 100px; }
+        }
+
+        @media (max-width: 360px) {
+          .slide-img { width: 100px; height: 80px; }
+        }
+      `}</style>
+    </div>
+     </>
+  );
 }
 
-export default TrendingSlider
+export default TrendingSlider;
